@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Product Store</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style(5).css"/>
+</head>
+<body>
+
+  <div class="filter-bar">
+    <select id="filterCategory">
+      <option value="">-- All categories --</option>
+      <option value="smartphones">smartphones</option>
+      <option value="laptops">laptops</option>
+      <option value="fragrances">fragrances</option>
+      <option value="skincare">skincare</option>
+      <option value="groceries">groceries</option>
+      <option value="home-decoration">home-decoration</option>
+    </select>
+
+    <input type="text" id="searchInput" placeholder="-- search product --" />
+
+    <select id="sortSelect">
+      <option value="">-- sort products (Don't sort) --</option>
+      <option value="price-asc">by increasing price</option>
+      <option value="price-desc">by decreasing price</option>
+      <option value="newest">newest first</option>
+      <option value="oldest">oldest first</option>
+    </select>
+  </div>
+
+  <div class="grid" id="products-grid"></div>
+
+  <div class="overlay" id="editOverlay">
+    <div class="modal">
+      <div class="modal-header">
+        <span>Edit product</span>
+        <button class="close-btn" id="editCloseBtn">&#x2715;</button>
+      </div>
+      <div class="modal-body">
+        <form id="editForm" novalidate>
+
+          <div class="form-group">
+            <label for="editTitle">Title:</label>
+            <input type="text" id="editTitle" name="title">
+            <span class="error" id="editTitleError"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="editDescription">Description:</label>
+            <textarea id="editDescription" name="description"></textarea>
+            <span class="error" id="editDescriptionError"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="editPrice">Price:</label>
+            <input type="number" id="editPrice" name="price" min="0">
+            <span class="error" id="editPriceError"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="editDiscount">Discount:</label>
+            <input type="number" id="editDiscount" name="discount" min="0">
+            <span class="error" id="editDiscountError"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="editInstock">In stock:</label>
+            <input type="number" id="editInstock" name="instock" min="0">
+            <span class="error" id="editInstockError"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="editBrand">Brand:</label>
+            <input type="text" id="editBrand" name="brand">
+          </div>
+
+          <div class="form-group">
+            <label for="editCategory">Category:</label>
+            <select id="editCategory" name="category">
+              <option value="smartphones">smartphones</option>
+              <option value="laptops">laptops</option>
+              <option value="fragrances">fragrances</option>
+              <option value="skincare">skincare</option>
+              <option value="groceries">groceries</option>
+              <option value="home-decoration">home-decoration</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="editPicture">Link to picture:</label>
+            <input type="text" id="editPicture" name="picture">
+            <span class="error" id="editPictureError"></span>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn-save">Save Product</button>
+          </div>
+
+        </form>
+      </div>
+    </div>
+  </div>
+  
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
